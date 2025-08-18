@@ -23,18 +23,12 @@ class UsersDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->addColumn('action', function ($query) {
-                $editBtn = "<a href='" . route('users.index') . "'
-                   class='inline-flex items-center px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500'>
-                  Edit
-                </a>";
-
-                $deleteBtn = "<a href='" . route('users.index') . "'
-                     class='inline-flex items-center px-3 py-1.5 ml-2 bg-red-600 text-white text-sm font-medium rounded-lg shadow hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 delete-item'>
-                   Delete
-                  </a>";
+            $editBtn = "<a href='" . route('users.index') . "' class='btn btn-primary'>Edit</a>";
+            $deleteBtn = "<a href='" . route('users.index') . "' class='btn btn-danger ml-2 delete-item'>Delete</a>";
 
 
-                return $editBtn . $deleteBtn;
+
+            return $editBtn . $deleteBtn;
             })
 
             ->rawColumns(['action'])
