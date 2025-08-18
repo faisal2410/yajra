@@ -23,12 +23,21 @@ class UsersDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->addColumn('action', function ($query) {
-                $showBtn = "Faisal";
+                $editBtn = "<a href='" . route('users.index') . "'
+                   class='inline-flex items-center px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500'>
+                  Edit
+                </a>";
+
+                $deleteBtn = "<a href='" . route('users.index') . "'
+                     class='inline-flex items-center px-3 py-1.5 ml-2 bg-red-600 text-white text-sm font-medium rounded-lg shadow hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 delete-item'>
+                   Delete
+                  </a>";
 
 
-                return $showBtn ;
+                return $editBtn . $deleteBtn;
             })
-            ->rawColumns([ 'action'])
+
+            ->rawColumns(['action'])
             ->setRowId('id');
     }
 
@@ -40,7 +49,7 @@ class UsersDataTable extends DataTable
     public function query(User $model): QueryBuilder
     {
 
-        return $model->where('email','like','%@example.com')->newQuery();
+        return $model->where('email', 'like', '%@example.com')->newQuery();
     }
 
     /**
@@ -49,19 +58,19 @@ class UsersDataTable extends DataTable
     public function html(): HtmlBuilder
     {
         return $this->builder()
-                    ->setTableId('users-table')
-                    ->columns($this->getColumns())
-                    ->minifiedAjax()
-                    ->orderBy(1)
-                    ->selectStyleSingle()
-                    ->buttons([
-                        // Button::make('excel'),
-                        // Button::make('csv'),
-                        // Button::make('pdf'),
-                        // Button::make('print'),
-                        // Button::make('reset'),
-                        // Button::make('reload')
-                    ]);
+            ->setTableId('users-table')
+            ->columns($this->getColumns())
+            ->minifiedAjax()
+            ->orderBy(1)
+            ->selectStyleSingle()
+            ->buttons([
+                // Button::make('excel'),
+                // Button::make('csv'),
+                // Button::make('pdf'),
+                // Button::make('print'),
+                // Button::make('reset'),
+                // Button::make('reload')
+            ]);
     }
 
     /**
