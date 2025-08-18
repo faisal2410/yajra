@@ -22,6 +22,13 @@ class UsersDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
+            ->addColumn('action', function ($query) {
+                $showBtn = "Faisal";
+
+
+                return $showBtn ;
+            })
+            ->rawColumns([ 'action'])
             ->setRowId('id');
     }
 
@@ -33,7 +40,7 @@ class UsersDataTable extends DataTable
     public function query(User $model): QueryBuilder
     {
 
-        return $model->newQuery();
+        return $model->where('email','like','%@example.com')->newQuery();
     }
 
     /**
@@ -48,12 +55,12 @@ class UsersDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->buttons([
-                        Button::make('excel'),
-                        Button::make('csv'),
-                        Button::make('pdf'),
-                        Button::make('print'),
-                        Button::make('reset'),
-                        Button::make('reload')
+                        // Button::make('excel'),
+                        // Button::make('csv'),
+                        // Button::make('pdf'),
+                        // Button::make('print'),
+                        // Button::make('reset'),
+                        // Button::make('reload')
                     ]);
     }
 
@@ -67,8 +74,12 @@ class UsersDataTable extends DataTable
             Column::make('id'),
             Column::make('name'),
             Column::make('email'),
-            Column::make('created_at'),
-            Column::make('updated_at'),
+            Column::computed('action')
+                ->exportable(false)
+                ->printable(false)
+                ->width(200)
+                ->addClass('text-center'),
+
         ];
     }
 
